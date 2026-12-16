@@ -77,8 +77,6 @@ urlpatterns = [
     path('identity/pan/details/', views.GetPANDetailsView.as_view(), name='get-pan-details'),
     path('identity/pan/image/', views.GetPANImageView.as_view(), name='get-pan-image'),
     
-    # Business Details
-    path('business/', views.BusinessDetailsView.as_view(), name='business-details'),
     
     # Verification Images (POST endpoints)
     path('verification/', views.VerificationImagesView.as_view(), name='verification-images'),
@@ -97,6 +95,9 @@ urlpatterns = [
     # Bank Details (GET endpoints - Step-wise)
     path('bank/details/', views.GetBankDetailsView.as_view(), name='get-bank-details'),
     path('bank/document/', views.GetBankDocumentView.as_view(), name='get-bank-document'),
+    
+    # Business Details (POST/PUT endpoints)
+    path('business/', views.BusinessDetailsView.as_view(), name='business-details'),
     
     # Business Details (GET endpoint - Step-wise)
     path('business/details/', views.GetBusinessDetailsView.as_view(), name='get-business-details'),

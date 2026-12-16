@@ -1292,11 +1292,6 @@ class GetBusinessDetailsView(APIView):
 
 class BusinessDetailsView(APIView):
     """
-    RBAC: Requires KYC app access and KYC_SUBMISSION feature
-    """
-    app_code = 'KYC'
-    feature_code = 'KYC_SUBMISSION'
-    """
     Submit or get business details.
     
     POST/PUT /api/kyc/business/
@@ -1314,7 +1309,7 @@ class BusinessDetailsView(APIView):
     
     GET /api/kyc/business/
     """
-    permission_classes = [IsAuthenticated, IsKYCOwner]
+    permission_classes = [IsAuthenticated]
     
     def get(self, request):
         user = request.user
@@ -1492,7 +1487,7 @@ class OfficePhotosUploadView(APIView):
     def get_throttles(self):
         """Apply KYC upload rate throttle."""
         from users_auth.throttling import KYCUploadThrottle
-        return [KYCUploadThrottle()]
+        return [KYCUploadThrottle()] 
     
     def post(self, request):
         user = request.user
